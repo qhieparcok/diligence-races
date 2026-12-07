@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-07T01:10:57.867Z",
+  "updatedAt": "2026-12-07T03:48:37.232Z",
   "races": [
     {
       "id": "quantum-crash-race-1",
@@ -27,7 +27,113 @@
           "startPrice": 45983.43715887,
           "startPriceSource": "pyth-onchain",
           "startPricePublishTime": "2026-12-07T01:10:36.000Z",
-          "memo": null
+          "memo": {
+            "symbol": "BTC",
+            "generatedAt": "2026-12-07T03:48:37.214Z",
+            "totalScore": 20,
+            "maxScore": 40,
+            "verdict": "Mixed — review the flagged sections (2 of 5 sections scored; unscored: liquidity, holders, security)",
+            "sections": [
+              {
+                "id": "price-history",
+                "title": "1. Price & history",
+                "score": 20,
+                "maxScore": 20,
+                "figures": [
+                  {
+                    "label": "Price (USD)",
+                    "value": "$47077",
+                    "sourceLabel": "CoinGecko /simple/price",
+                    "sourceUrl": "https://www.coingecko.com/en/coins/bitcoin"
+                  },
+                  {
+                    "label": "24h change",
+                    "value": "+6.44%",
+                    "sourceLabel": "CoinGecko /simple/price",
+                    "sourceUrl": "https://www.coingecko.com/en/coins/bitcoin"
+                  },
+                  {
+                    "label": "Market cap",
+                    "value": "$946.94B",
+                    "sourceLabel": "CoinGecko market data",
+                    "sourceUrl": "https://www.coingecko.com/en/coins/bitcoin"
+                  }
+                ],
+                "flags": [],
+                "note": "Price, volume and 30-day history come from CoinGecko classic endpoints (keyless)."
+              },
+              {
+                "id": "liquidity",
+                "title": "2. Liquidity",
+                "score": null,
+                "maxScore": 20,
+                "figures": [],
+                "flags": [],
+                "note": "No CoinGecko-mapped Solana mint for BTC; onchain liquidity/holder/security data unavailable — section not scored, no figures stored (mock placeholders deliberately omitted).",
+                "unavailable": true
+              },
+              {
+                "id": "holders",
+                "title": "3. Holder concentration",
+                "score": null,
+                "maxScore": 20,
+                "figures": [],
+                "flags": [],
+                "note": "No CoinGecko-mapped Solana mint for BTC; onchain liquidity/holder/security data unavailable — section not scored, no figures stored (mock placeholders deliberately omitted).",
+                "unavailable": true
+              },
+              {
+                "id": "security",
+                "title": "4. Security flags",
+                "score": null,
+                "maxScore": 20,
+                "figures": [],
+                "flags": [],
+                "note": "No CoinGecko-mapped Solana mint for BTC; onchain liquidity/holder/security data unavailable — section not scored, no figures stored (mock placeholders deliberately omitted).",
+                "unavailable": true
+              },
+              {
+                "id": "comparables",
+                "title": "5. Category comparables",
+                "score": 0,
+                "maxScore": 20,
+                "figures": [
+                  {
+                    "label": "Token FDV",
+                    "value": "$946.94B",
+                    "sourceLabel": "CoinGecko market data",
+                    "sourceUrl": "https://www.coingecko.com/en/coins/bitcoin"
+                  },
+                  {
+                    "label": "Comparable median FDV",
+                    "value": "$77.72B",
+                    "sourceLabel": "CoinGecko /coins/markets",
+                    "sourceUrl": "https://www.coingecko.com/"
+                  }
+                ],
+                "flags": [
+                  "RED FLAG: FDV $946.94B is over 10x the comparable median $77.72B."
+                ],
+                "note": "Compared against 3 tokens from the same CoinGecko category (Smart Contract Platform) via /coins/markets."
+              }
+            ],
+            "quantum": {
+              "title": "6. Quantum risk",
+              "readiness": "roadmap in progress",
+              "facts": [
+                "Per 6 Des 2026 tidak ada serangan kuantum yang terbukti terhadap chain mana pun; NSA (2 Des 2026): 'do not present an immediate and widespread threat'.",
+                "Bitcoin: belum ada post-quantum signatures; proposal BIP-360/361, dev jadikan prioritas utama, proposal due akhir Jan 2027.",
+                "Solana: core devs menargetkan 31 Mar 2027 untuk post-quantum security di mainnet.",
+                "Ethereum: quantum safety jadi prioritas utama Ethereum Foundation."
+              ]
+            },
+            "sources": [
+              "https://www.coingecko.com/en/coins/bitcoin",
+              "https://www.coingecko.com/"
+            ],
+            "onchainMint": null,
+            "disclaimer": "Memo screening, bukan saran investasi."
+          }
         },
         {
           "index": 1,
@@ -37,7 +143,172 @@
           "startPrice": 60.505,
           "startPriceSource": "pyth-onchain",
           "startPricePublishTime": "2026-12-07T01:10:47.000Z",
-          "memo": null
+          "memo": {
+            "symbol": "SOL",
+            "generatedAt": "2026-12-07T03:48:37.220Z",
+            "totalScore": 80,
+            "maxScore": 100,
+            "verdict": "Strong score — red flag: top 10 holders control 59.6% of supply. (+1 more)",
+            "sections": [
+              {
+                "id": "price-history",
+                "title": "1. Price & history",
+                "score": 20,
+                "maxScore": 20,
+                "figures": [
+                  {
+                    "label": "Price (USD)",
+                    "value": "$61.41",
+                    "sourceLabel": "CoinGecko /simple/price",
+                    "sourceUrl": "https://www.coingecko.com/en/coins/solana"
+                  },
+                  {
+                    "label": "24h change",
+                    "value": "+3.51%",
+                    "sourceLabel": "CoinGecko /simple/price",
+                    "sourceUrl": "https://www.coingecko.com/en/coins/solana"
+                  },
+                  {
+                    "label": "Market cap",
+                    "value": "$36.44B",
+                    "sourceLabel": "CoinGecko market data",
+                    "sourceUrl": "https://www.coingecko.com/en/coins/solana"
+                  }
+                ],
+                "flags": [],
+                "note": "Price, volume and 30-day history come from CoinGecko classic endpoints (keyless)."
+              },
+              {
+                "id": "liquidity",
+                "title": "2. Liquidity",
+                "score": 20,
+                "maxScore": 20,
+                "figures": [
+                  {
+                    "label": "Top pool",
+                    "value": "MONERO / SOL (raydium-clmm)",
+                    "sourceLabel": "CoinGecko onchain top pools",
+                    "sourceUrl": "https://www.geckoterminal.com/solana/pools/solana_3Hs75kjRUiULNiVnMp1VhSQA9ff48uye6sTMgnRVhLEM"
+                  },
+                  {
+                    "label": "Total reserve (top pools)",
+                    "value": "$5.00B",
+                    "sourceLabel": "CoinGecko onchain top pools",
+                    "sourceUrl": "https://www.geckoterminal.com/"
+                  },
+                  {
+                    "label": "Top-pool 24h volume",
+                    "value": "$3.68M",
+                    "sourceLabel": "CoinGecko onchain top pools",
+                    "sourceUrl": "https://www.geckoterminal.com/solana/pools/solana_3Hs75kjRUiULNiVnMp1VhSQA9ff48uye6sTMgnRVhLEM"
+                  }
+                ],
+                "flags": [],
+                "note": "Live CoinGecko onchain top-pools data."
+              },
+              {
+                "id": "holders",
+                "title": "3. Holder concentration",
+                "score": 0,
+                "maxScore": 20,
+                "figures": [
+                  {
+                    "label": "Holder count",
+                    "value": "4,361,893",
+                    "sourceLabel": "CoinGecko onchain token info",
+                    "sourceUrl": "https://docs.coingecko.com/reference/token-info"
+                  },
+                  {
+                    "label": "Top 10 holders share",
+                    "value": "59.6%",
+                    "sourceLabel": "CoinGecko onchain top_holders",
+                    "sourceUrl": "https://docs.coingecko.com/reference/top-token-holders-token-address"
+                  },
+                  {
+                    "label": "Top holder",
+                    "value": "5Q544fKrFoe6… (30.6092%)",
+                    "sourceLabel": "CoinGecko onchain top_holders",
+                    "sourceUrl": "https://docs.coingecko.com/reference/top-token-holders-token-address"
+                  }
+                ],
+                "flags": [
+                  "RED FLAG: top 10 holders control 59.6% of supply.",
+                  "RED FLAG: CoinGecko top-10 share 59.6143%."
+                ],
+                "note": "Live CoinGecko onchain top-holders data."
+              },
+              {
+                "id": "security",
+                "title": "4. Security flags",
+                "score": 20,
+                "maxScore": 20,
+                "figures": [
+                  {
+                    "label": "Mint authority disabled",
+                    "value": "true",
+                    "sourceLabel": "CoinGecko onchain token info",
+                    "sourceUrl": "https://docs.coingecko.com/reference/token-info"
+                  },
+                  {
+                    "label": "Freeze authority disabled",
+                    "value": "true",
+                    "sourceLabel": "CoinGecko onchain token info",
+                    "sourceUrl": "https://docs.coingecko.com/reference/token-info"
+                  },
+                  {
+                    "label": "GT score",
+                    "value": "89.61",
+                    "sourceLabel": "CoinGecko onchain token info",
+                    "sourceUrl": "https://docs.coingecko.com/reference/token-info"
+                  }
+                ],
+                "flags": [],
+                "note": "Live CoinGecko onchain token-info data."
+              },
+              {
+                "id": "comparables",
+                "title": "5. Category comparables",
+                "score": 20,
+                "maxScore": 20,
+                "figures": [
+                  {
+                    "label": "Token FDV",
+                    "value": "$39.20B",
+                    "sourceLabel": "CoinGecko market data",
+                    "sourceUrl": "https://www.coingecko.com/en/coins/solana"
+                  },
+                  {
+                    "label": "Comparable median FDV",
+                    "value": "$68.86B",
+                    "sourceLabel": "CoinGecko /coins/markets",
+                    "sourceUrl": "https://www.coingecko.com/"
+                  }
+                ],
+                "flags": [],
+                "note": "Compared against 3 tokens from the same CoinGecko category (Solana Ecosystem) via /coins/markets."
+              }
+            ],
+            "quantum": {
+              "title": "6. Quantum risk",
+              "readiness": "dated target 31 Mar 2027",
+              "facts": [
+                "Per 6 Des 2026 tidak ada serangan kuantum yang terbukti terhadap chain mana pun; NSA (2 Des 2026): 'do not present an immediate and widespread threat'.",
+                "Bitcoin: belum ada post-quantum signatures; proposal BIP-360/361, dev jadikan prioritas utama, proposal due akhir Jan 2027.",
+                "Solana: core devs menargetkan 31 Mar 2027 untuk post-quantum security di mainnet.",
+                "Ethereum: quantum safety jadi prioritas utama Ethereum Foundation."
+              ]
+            },
+            "sources": [
+              "https://www.coingecko.com/en/coins/solana",
+              "https://www.geckoterminal.com/solana/pools/solana_3Hs75kjRUiULNiVnMp1VhSQA9ff48uye6sTMgnRVhLEM",
+              "https://www.geckoterminal.com/",
+              "https://docs.coingecko.com/reference/token-info",
+              "https://docs.coingecko.com/reference/top-token-holders-token-address",
+              "https://www.coingecko.com/"
+            ],
+            "onchainMint": "So11111111111111111111111111111111111111112",
+            "disclaimer": "Memo screening, bukan saran investasi."
+          }
         },
         {
           "index": 2,
@@ -47,7 +318,174 @@
           "startPrice": 1421.46560486,
           "startPriceSource": "pyth-onchain",
           "startPricePublishTime": "2026-12-07T01:10:36.000Z",
-          "memo": null
+          "memo": {
+            "symbol": "ETH",
+            "generatedAt": "2026-12-07T03:48:37.227Z",
+            "totalScore": 60,
+            "maxScore": 100,
+            "verdict": "Mixed — review the flagged sections",
+            "sections": [
+              {
+                "id": "price-history",
+                "title": "1. Price & history",
+                "score": 20,
+                "maxScore": 20,
+                "figures": [
+                  {
+                    "label": "Price (USD)",
+                    "value": "$1466.04",
+                    "sourceLabel": "CoinGecko /simple/price",
+                    "sourceUrl": "https://www.coingecko.com/en/coins/ethereum"
+                  },
+                  {
+                    "label": "24h change",
+                    "value": "+4.85%",
+                    "sourceLabel": "CoinGecko /simple/price",
+                    "sourceUrl": "https://www.coingecko.com/en/coins/ethereum"
+                  },
+                  {
+                    "label": "Market cap",
+                    "value": "$179.20B",
+                    "sourceLabel": "CoinGecko market data",
+                    "sourceUrl": "https://www.coingecko.com/en/coins/ethereum"
+                  }
+                ],
+                "flags": [],
+                "note": "Price, volume and 30-day history come from CoinGecko classic endpoints (keyless)."
+              },
+              {
+                "id": "liquidity",
+                "title": "2. Liquidity",
+                "score": 20,
+                "maxScore": 20,
+                "figures": [
+                  {
+                    "label": "Top pool",
+                    "value": "WETH / SOL (orca)",
+                    "sourceLabel": "CoinGecko onchain top pools",
+                    "sourceUrl": "https://www.geckoterminal.com/solana/pools/solana_HktfL7iwGKT5QHjywQkcDnZXScoh811k7akrMZJkCcEF"
+                  },
+                  {
+                    "label": "Total reserve (top pools)",
+                    "value": "$3.61M",
+                    "sourceLabel": "CoinGecko onchain top pools",
+                    "sourceUrl": "https://www.geckoterminal.com/"
+                  },
+                  {
+                    "label": "Top-pool 24h volume",
+                    "value": "$20.86M",
+                    "sourceLabel": "CoinGecko onchain top pools",
+                    "sourceUrl": "https://www.geckoterminal.com/solana/pools/solana_HktfL7iwGKT5QHjywQkcDnZXScoh811k7akrMZJkCcEF"
+                  }
+                ],
+                "flags": [],
+                "note": "Live CoinGecko onchain top-pools data."
+              },
+              {
+                "id": "holders",
+                "title": "3. Holder concentration",
+                "score": 0,
+                "maxScore": 20,
+                "figures": [
+                  {
+                    "label": "Holder count",
+                    "value": "109,221",
+                    "sourceLabel": "CoinGecko onchain token info",
+                    "sourceUrl": "https://docs.coingecko.com/reference/token-info"
+                  },
+                  {
+                    "label": "Top 10 holders share",
+                    "value": "76.7%",
+                    "sourceLabel": "CoinGecko onchain top_holders",
+                    "sourceUrl": "https://docs.coingecko.com/reference/top-token-holders-token-address"
+                  },
+                  {
+                    "label": "Top holder",
+                    "value": "AVzP2GeRmqGp… (64.9218%)",
+                    "sourceLabel": "CoinGecko onchain top_holders",
+                    "sourceUrl": "https://docs.coingecko.com/reference/top-token-holders-token-address"
+                  }
+                ],
+                "flags": [
+                  "RED FLAG: top 10 holders control 76.7% of supply.",
+                  "RED FLAG: CoinGecko top-10 share 76.7269%."
+                ],
+                "note": "Live CoinGecko onchain top-holders data."
+              },
+              {
+                "id": "security",
+                "title": "4. Security flags",
+                "score": 0,
+                "maxScore": 20,
+                "figures": [
+                  {
+                    "label": "Mint authority disabled",
+                    "value": "false",
+                    "sourceLabel": "CoinGecko onchain token info",
+                    "sourceUrl": "https://docs.coingecko.com/reference/token-info"
+                  },
+                  {
+                    "label": "Freeze authority disabled",
+                    "value": "true",
+                    "sourceLabel": "CoinGecko onchain token info",
+                    "sourceUrl": "https://docs.coingecko.com/reference/token-info"
+                  },
+                  {
+                    "label": "GT score",
+                    "value": "79.22",
+                    "sourceLabel": "CoinGecko onchain token info",
+                    "sourceUrl": "https://docs.coingecko.com/reference/token-info"
+                  }
+                ],
+                "flags": [
+                  "RED FLAG: mint authority still active."
+                ],
+                "note": "Live CoinGecko onchain token-info data."
+              },
+              {
+                "id": "comparables",
+                "title": "5. Category comparables",
+                "score": 20,
+                "maxScore": 20,
+                "figures": [
+                  {
+                    "label": "Token FDV",
+                    "value": "$179.20B",
+                    "sourceLabel": "CoinGecko market data",
+                    "sourceUrl": "https://www.coingecko.com/en/coins/ethereum"
+                  },
+                  {
+                    "label": "Comparable median FDV",
+                    "value": "$77.72B",
+                    "sourceLabel": "CoinGecko /coins/markets",
+                    "sourceUrl": "https://www.coingecko.com/"
+                  }
+                ],
+                "flags": [],
+                "note": "Compared against 3 tokens from the same CoinGecko category (Smart Contract Platform) via /coins/markets."
+              }
+            ],
+            "quantum": {
+              "title": "6. Quantum risk",
+              "readiness": "top priority",
+              "facts": [
+                "Per 6 Des 2026 tidak ada serangan kuantum yang terbukti terhadap chain mana pun; NSA (2 Des 2026): 'do not present an immediate and widespread threat'.",
+                "Bitcoin: belum ada post-quantum signatures; proposal BIP-360/361, dev jadikan prioritas utama, proposal due akhir Jan 2027.",
+                "Solana: core devs menargetkan 31 Mar 2027 untuk post-quantum security di mainnet.",
+                "Ethereum: quantum safety jadi prioritas utama Ethereum Foundation."
+              ]
+            },
+            "sources": [
+              "https://www.coingecko.com/en/coins/ethereum",
+              "https://www.geckoterminal.com/solana/pools/solana_HktfL7iwGKT5QHjywQkcDnZXScoh811k7akrMZJkCcEF",
+              "https://www.geckoterminal.com/",
+              "https://docs.coingecko.com/reference/token-info",
+              "https://docs.coingecko.com/reference/top-token-holders-token-address",
+              "https://www.coingecko.com/"
+            ],
+            "onchainMint": "7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs",
+            "disclaimer": "Memo screening, bukan saran investasi."
+          }
         }
       ],
       "startTs": 1796605450,
