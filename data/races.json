@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-07T03:48:37.232Z",
+  "updatedAt": "2026-12-07T04:35:09.256Z",
   "races": [
     {
       "id": "quantum-crash-race-1",
@@ -491,9 +491,9 @@
       "startTs": 1796605450,
       "endTs": 1796609049,
       "durationSecs": 3600,
-      "status": "live",
-      "winningLeg": null,
-      "winningReason": null,
+      "status": "resolved",
+      "winningLeg": 2,
+      "winningReason": "ETH +3.67% vs BTC +3.18%, SOL +1.74% (Pyth, endTs)",
       "priceSource": "pyth-onchain",
       "rule": "Pemenang = % kenaikan harga tertinggi dari harga awal race ke harga saat race berakhir, dibaca dari oracle Pyth. Harga awal dicatat saat race dibuat. Seri (selisih < 0,01%) → leg dengan indeks terendah menang.",
       "creator": "BvViCkgK9bGwVck1CW9UYL8HboU3qc3TXqNt3g8G8SYB",
@@ -503,6 +503,13 @@
         "groupTx": "2Et3DBeW34asJDYvCGjsJwyiViidmiQi4cSJg6TCatt3KVg936bijYVYQgDqJup6nF67Z1CavsdNFcvzKFk7CDDi",
         "startPricesReadAt": "2026-12-07T01:10:57.865Z",
         "startPricesNote": "start prices were re-read at leg-attach time, ~14 min after on-chain startTs, because the original creation-time read was lost when create-race.cjs died; all three legs share the same baseline so the race stays fair, window effectively ~46 min"
+      },
+      "resolveTx": "3sBVor7m2V3SrXPa7dp62KSkLjgPuKocrvAGaZqkM8PR7Yjh16VTPZ8PtFWjsQEtmw4N7bRaHc3KB8mGgcGGaWQ8",
+      "resolvedAt": "2026-12-07T04:35:09.256Z",
+      "endPrices": {
+        "BTC": 47444.088476900004,
+        "SOL": 61.55676582,
+        "ETH": 1473.67563979
       }
     }
   ]

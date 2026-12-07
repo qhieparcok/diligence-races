@@ -24,7 +24,7 @@
 
 const fs = require("node:fs");
 const path = require("node:path");
-const { Connection, Keypair, PublicKey } = require("@solana/web3.js");
+const { Connection, Keypair, PublicKey, Transaction, ComputeBudgetProgram } = require("@solana/web3.js");
 const { AnchorProvider, Wallet } = require("@anchor-lang/core");
 const { PmAmmClient } = require("@pm-amm/sdk");
 const { RPC_URL, fetchPythPrices, fetchCoinGeckoPrices } = require("./pyth.cjs");
@@ -45,6 +45,41 @@ function loadWallet() {
   }
   // Keypair bytes are read in-memory only; never printed or logged.
   return Keypair.fromSecretKey(Uint8Array.from(JSON.parse(fs.readFileSync(WALLET_FILE, "utf8"))));
+}
+
+// Poll-based confirmation (verbatim from resume-legs.cjs): the VM egress
+// proxy breaks websocket subscriptions, so provider.sendAndConfirm (used by
+// client.sendIxs) can die AFTER the tx finalizes. Never use it here.
+async function confirmByPolling(conn, sig, timeoutMs = 90000) {
+  const start = Date.now();
+  while (Date.now() - start < timeoutMs) {
+    const r = await conn.getSignatureStatuses([sig]);
+    const st = r.value[0];
+    if (st) {
+      if (st.err) throw new Error(`tx ${sig} failed on-chain: ${JSON.stringify(st.err)}`);
+      if (st.confirmationStatus === "confirmed" || st.confirmationStatus === "finalized") {
+        return st;
+      }
+    }
+    await new Promise((r) => setTimeout(r, 2000));
+  }
+  return null;
+}
+
+async function sendIxsPolling(conn, kp, ixs) {
+  const tx = new Transaction().add(...ixs);
+  tx.feePayer = kp.publicKey;
+  tx.recentBlockhash = (await conn.getLatestBlockhash("confirmed")).blockhash;
+  tx.sign(kp);
+  const sig = await conn.sendRawTransaction(tx.serialize(), { skipPreflight: false });
+  console.log(`  sent ${sig}`);
+  const st = await confirmByPolling(conn, sig);
+  if (!st) {
+    console.log(`  WARNING: ${sig} not confirmed within 90s by polling — checking on-chain state instead of resending.`);
+  } else {
+    console.log(`  confirmed (${st.confirmationStatus}, slot ${st.slot})`);
+  }
+  return sig;
 }
 
 function parseArgs(argv) {
@@ -127,8 +162,9 @@ async function main() {
 
   let client = null;
   let kp = null;
+  let conn = null;
   if (!args.dryRun) {
-    const conn = new Connection(RPC_URL, "confirmed");
+    conn = new Connection(RPC_URL, "confirmed");
     kp = loadWallet();
     const provider = new AnchorProvider(conn, new Wallet(kp), { commitment: "confirmed" });
     client = PmAmmClient.fromProvider(provider, PROGRAM_ID, USDC_MINT);
@@ -161,13 +197,42 @@ async function main() {
     }
 
     const legMarkets = (race.legMarkets || []).map((m) => (m ? new PublicKey(m) : null));
-    console.log(`  resolving group ${race.groupPda} on-chain (winningLeg ${winningLeg})...`);
-    await client.flows.resolveGroup({
-      group: new PublicKey(race.groupPda),
-      legMarkets,
-      winningLeg,
-    });
-    console.log("  resolveGroup sent.");
+    const groupPk = new PublicKey(race.groupPda);
+    // Idempotency guard: never send a resolve tx to an already-resolved group.
+    const pre = await client.fetchGroup(groupPk);
+    if (pre && pre.resolved) {
+      if (Number(pre.winningLeg) === winningLeg) {
+        console.log(`  group already resolved on-chain with same winner (leg ${winningLeg}) — updating races.json only, no tx sent.`);
+      } else {
+        throw new Error(`group already resolved on-chain with DIFFERENT winner leg ${pre.winningLeg} (recomputed ${winningLeg}) — refusing, investigate.`);
+      }
+    } else {
+      console.log(`  resolving group ${race.groupPda} on-chain (winningLeg ${winningLeg}) via poll-based confirmation...`);
+      const headerIx = await client.ix.resolveGroup({
+        authority: kp.publicKey,
+        group: groupPk,
+        winningLeg,
+      });
+      const legIxs = [];
+      for (let i = 0; i < legMarkets.length; i++) {
+        if (legMarkets[i]) {
+          legIxs.push(await client.ix.resolveGroupLeg({ group: groupPk, market: legMarkets[i], legIndex: i }));
+        }
+      }
+      const resolveSig = await sendIxsPolling(conn, kp, [
+        ComputeBudgetProgram.setComputeUnitLimit({ units: 1400000 }),
+        headerIx,
+        ...legIxs,
+      ]);
+      console.log(`  resolve tx ${resolveSig} sent.`);
+      // Verify on-chain BEFORE marking resolved in races.json.
+      const g = await client.fetchGroup(groupPk);
+      if (!g || !g.resolved || Number(g.winningLeg) !== winningLeg) {
+        throw new Error(`resolve tx ${resolveSig} sent but group not resolved on-chain with leg ${winningLeg} — do NOT mark resolved; check before retrying.`);
+      }
+      console.log(`  verified on-chain: group resolved, winningLeg ${winningLeg}.`);
+      race.resolveTx = resolveSig;
+    }
 
     race.status = "resolved";
     race.winningLeg = winningLeg;
