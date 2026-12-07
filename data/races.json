@@ -1,1 +1,71 @@
-{"version":1,"updatedAt":"2026-12-06T15:05:00Z","races":[]}
+{
+  "version": 1,
+  "updatedAt": "2026-12-07T01:10:57.867Z",
+  "races": [
+    {
+      "id": "quantum-crash-race-1",
+      "name": "Aset mana yang pulih duluan dari quantum crash?",
+      "theme": "quantum-crash",
+      "groupId": 106594898905490,
+      "groupPda": "GGvdyUC2isSERhkFvqzh3rNySogir4ZJb44nZt8PPN8s",
+      "legMarketIds": [
+        61109034827715,
+        237827087455741,
+        274075144931759
+      ],
+      "legMarkets": [
+        "4uvx6RJ1KLQNrWfRvAwXukdTWrAKnQ2UF9CTrs8q967j",
+        "3EU5VrGnphak2AP4JE3PxsFAvn11BDxGRF4iH3aPSKMN",
+        "B6uBXbuKM3cnWJNp9f5ZMhcZC8MJX5rAq5ouKUz8JqaX"
+      ],
+      "legs": [
+        {
+          "index": 0,
+          "name": "BTC",
+          "symbol": "BTC",
+          "pythFeedId": "e62df6c8b4a85fe1a67db44dc12de5db330f7ac66b72dc658afedf0f4a415b43",
+          "startPrice": 45983.43715887,
+          "startPriceSource": "pyth-onchain",
+          "startPricePublishTime": "2026-12-07T01:10:36.000Z",
+          "memo": null
+        },
+        {
+          "index": 1,
+          "name": "SOL",
+          "symbol": "SOL",
+          "pythFeedId": "ef0d8b6fda2ceba41da15d4095d1da392a0d2f8ed0c6c7bc0f4cfac8c280b56d",
+          "startPrice": 60.505,
+          "startPriceSource": "pyth-onchain",
+          "startPricePublishTime": "2026-12-07T01:10:47.000Z",
+          "memo": null
+        },
+        {
+          "index": 2,
+          "name": "ETH",
+          "symbol": "ETH",
+          "pythFeedId": "ff61491a931112ddf1bd8147cd1b641375f79f5825126d665480874634fd0ace",
+          "startPrice": 1421.46560486,
+          "startPriceSource": "pyth-onchain",
+          "startPricePublishTime": "2026-12-07T01:10:36.000Z",
+          "memo": null
+        }
+      ],
+      "startTs": 1796605450,
+      "endTs": 1796609049,
+      "durationSecs": 3600,
+      "status": "live",
+      "winningLeg": null,
+      "winningReason": null,
+      "priceSource": "pyth-onchain",
+      "rule": "Pemenang = % kenaikan harga tertinggi dari harga awal race ke harga saat race berakhir, dibaca dari oracle Pyth. Harga awal dicatat saat race dibuat. Seri (selisih < 0,01%) → leg dengan indeks terendah menang.",
+      "creator": "BvViCkgK9bGwVck1CW9UYL8HboU3qc3TXqNt3g8G8SYB",
+      "createTx": "2Et3DBeW34asJDYvCGjsJwyiViidmiQi4cSJg6TCatt3KVg936bijYVYQgDqJup6nF67Z1CavsdNFcvzKFk7CDDi",
+      "recovery": {
+        "reason": "group-init tx finalized on-chain but create-race.cjs died on websocket confirmation (VM egress proxy breaks wss); legs attached by resume-legs.cjs with poll-based confirmation",
+        "groupTx": "2Et3DBeW34asJDYvCGjsJwyiViidmiQi4cSJg6TCatt3KVg936bijYVYQgDqJup6nF67Z1CavsdNFcvzKFk7CDDi",
+        "startPricesReadAt": "2026-12-07T01:10:57.865Z",
+        "startPricesNote": "start prices were re-read at leg-attach time, ~14 min after on-chain startTs, because the original creation-time read was lost when create-race.cjs died; all three legs share the same baseline so the race stays fair, window effectively ~46 min"
+      }
+    }
+  ]
+}
